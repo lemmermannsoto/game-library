@@ -54,11 +54,40 @@ public class MainController {
             return new SimpleStringProperty("");
         });
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+        colEstado.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    String color = switch (item) {
+                        case "Pendiente" -> "#fbbf24";
+                        case "Jugando" -> "#38bdf8";
+                        case "Completado" -> "#34d399";
+                        case "Platinado" -> "#c084fc";
+                        default -> "#f8fafc";
+                    };
+                    setStyle("-fx-text-fill: " + color + "; -fx-font-weight: bold;");
+                }
+            }
+        });
         colValor.setCellValueFactory(c ->
                 new SimpleStringProperty(String.format(localeCl, "$%,.0f", c.getValue().calcularTotalConBono())));
 
         tabla.setItems(datosTabla);
         tabla.setPlaceholder(new Label("No hay videojuegos registrados."));
+        tabla.setRowFactory(tv -> {
+            TableRow<Juego> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && !row.isEmpty()) {
+                    onEditar();
+                }
+            });
+            return row;
+        });
 
         txtBuscar.textProperty().addListener((obs, ant, act) -> aplicarFiltros());
         cbFiltroTipo.valueProperty().addListener((obs, ant, act) -> aplicarFiltros());
