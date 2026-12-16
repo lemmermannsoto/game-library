@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.gamelibrary.controller.FormularioController"
+      spacing="10" prefWidth="470">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+
+    <Label fx:id="lblTituloForm" text="Registrar Videojuego" styleClass="titulo-principal"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="145"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Tipo de Juego:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código (GAM-000):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: GAM-104" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Título:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitulo" promptText="Ej: Elden Ring" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Año Lanzamiento:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnio" promptText="1980 - 2026" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Estado Inicial:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Datos Físico vs Digital (RF6)" style="-fx-font-weight: bold; -fx-text-fill: #64ffda;"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="145"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Consola (Físico):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbConsola" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <CheckBox fx:id="chkColeccionista" text="Edición Coleccionista (+$15.000 + bono)" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Tienda (Digital):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTienda" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Peso en GB (Digital):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPesoGb" promptText="1 - 250" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <CheckBox fx:id="chkNuevoJugador" text="Registrar nuevo jugador (RF1)"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="145"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Jugador Existente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbJugador" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="RUT Nuevo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="Ej: 18.765.432-1" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Gamertag Nuevo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtGamertag" promptText="Ej: Kratos_CL" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="Ej: 987654321" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblError" wrapText="true" style="-fx-text-fill: #ff6b6b; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar" onAction="#onGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>

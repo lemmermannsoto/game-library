@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.gamelibrary.controller.MainController"
+            prefWidth="960" prefHeight="600">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="16" right="18" bottom="10" left="18"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="GameLibrary — Catálogo y Tasación de Videojuegos" styleClass="titulo-principal"/>
+                    <Label text="Gestión persistente en MySQL 8 | Arquitectura MVC + Repository + DAO" styleClass="subtitulo"/>
+                </VBox>
+                <HBox spacing="10" styleClass="tarjeta-kpi">
+                    <Label fx:id="lblCantidad" text="Juegos: 0" style="-fx-font-weight: bold; -fx-text-fill: #64ffda;"/>
+                    <Label text="|" style="-fx-text-fill: #565f89;"/>
+                    <Label fx:id="lblTotal" text="Valor Total: $0" style="-fx-font-weight: bold; -fx-text-fill: #ffd166;"/>
+                </HBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código (GAM-101), título o gamertag..." HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="140"/>
+                <Button text="+ Nuevo Juego" onAction="#onNuevo" styleClass="btn-primario"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="4" right="18" bottom="10" left="18"/></padding>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="220"/>
+                    <TableColumn fx:id="colJugador" text="Jugador (Gamertag)" prefWidth="165"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="135"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                    <TableColumn fx:id="colValor" text="Valor + Bono" prefWidth="110"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="8">
+            <padding><Insets top="4" right="18" bottom="16" left="18"/></padding>
+            <HBox spacing="10">
+                <Button text="Editar Seleccionado" onAction="#onEditar"/>
+                <Button text="Avanzar Estado (R1)" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-peligro"/>
+            </HBox>
+            <Label fx:id="lblMensaje" maxWidth="Infinity"
+                   style="-fx-padding: 8 10 8 10; -fx-background-color: #1f2433; -fx-border-color: #3b4261; -fx-border-radius: 5;"/>
+        </VBox>
+    </bottom>
+</BorderPane>
