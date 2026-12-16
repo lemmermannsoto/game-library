@@ -1,0 +1,5 @@
+GAME LIBRARY - GESTOR DE COLECCION DE VIDEOJUEGOS (EFT DSY1102)
+1. Ejecutar script SQL en MySQL 8: scripts/gamelibrary_mysql.sql
+2. Conexión: localhost:3306 | BD: gamelibrary | User: root | Pass: ""
+3. Clase principal: cl.duoc.gamelibrary.Launcher (o mvn javafx:run)
+4. Diagrama MER (3FN): docs/MER_GameLibrary_3FN.png
