@@ -1,0 +1,81 @@
+.root {
+    -fx-font-family: "Segoe UI", "Ubuntu", sans-serif;
+    -fx-background-color: #141722;
+    -fx-text-fill: #e6e9f0;
+}
+.titulo-principal {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64ffda;
+}
+.subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9aa5ce;
+}
+.label {
+    -fx-text-fill: #d8dee9;
+}
+.text-field, .combo-box {
+    -fx-background-color: #1f2433;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #3b4261;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.combo-box .list-cell {
+    -fx-text-fill: #ffffff;
+    -fx-background-color: #1f2433;
+}
+.button {
+    -fx-background-color: #2e344e;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #3f476b;
+}
+.btn-primario {
+    -fx-background-color: #00b894;
+    -fx-text-fill: #0b131e;
+}
+.btn-primario:hover {
+    -fx-background-color: #00d2a8;
+}
+.btn-peligro {
+    -fx-background-color: #d63031;
+    -fx-text-fill: #ffffff;
+}
+.btn-peligro:hover {
+    -fx-background-color: #ff4757;
+}
+.tarjeta-kpi {
+    -fx-background-color: #1b2030;
+    -fx-border-color: #2f3754;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14 8 14;
+}
+.table-view {
+    -fx-background-color: #1a1f2e;
+    -fx-border-color: #3b4261;
+}
+.table-view .column-header-background {
+    -fx-background-color: #242b40;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #64ffda;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #1a1f2e;
+    -fx-text-fill: #eceff4;
+}
+.table-row-cell:odd {
+    -fx-background-color: #1f2538;
+}
+.table-row-cell:selected {
+    -fx-background-color: #3d5a80;
+}
